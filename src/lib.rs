@@ -3,6 +3,10 @@ use std::time::Duration;
 
 use bitflags::bitflags;
 
+mod util;
+
+use crate::util::gs1::decode_gs1;
+
 bitflags! {
     #[derive(Debug)]
     struct Status: u8 {
@@ -381,9 +385,13 @@ pub async fn run(port_name: &str, baud_rate: u32) {
                                         );
                                     }
                                 }
+                                println!("Encoded content: '{:?}'", content);
 
                                 let decoded = String::from_utf8_lossy(content);
                                 println!("Decoded msg: '{}'", decoded);
+
+                                let gs1_data = decode_gs1(content);
+                                println!("GS1 data: {:?}", gs1_data);
                             } else {
                                 println!("Invalid DecodeData");
                             };

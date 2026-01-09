@@ -1,5 +1,7 @@
 use clap::Parser;
 
+mod util;
+
 #[derive(Parser, Clone)]
 #[command(version, about)]
 pub struct Args {
