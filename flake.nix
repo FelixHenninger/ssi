@@ -42,11 +42,12 @@
             # Apple libraries if necessary
             lib.optional stdenv.isDarwin [
               libiconv
-              darwin.apple_sdk.frameworks.AppKit
-              darwin.apple_sdk.frameworks.AudioToolbox
-              darwin.apple_sdk.frameworks.AudioUnit
-              darwin.apple_sdk.frameworks.CoreAudio
-              darwin.apple_sdk.frameworks.CoreFoundation
+              apple-sdk
+              #darwin.apple-sdk.frameworks.AppKit
+              #darwin.apple-sdk.frameworks.AudioToolbox
+              #darwin.apple-sdk.frameworks.AudioUnit
+              #darwin.apple-sdk.frameworks.CoreAudio
+              #darwin.apple-sdk.frameworks.CoreFoundation
             ]
           );
 
