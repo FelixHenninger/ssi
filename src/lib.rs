@@ -339,7 +339,7 @@ pub async fn run(port_name: &str, baud_rate: u32) {
         }
     };
 
-    println!("Receiving data on {} at {} baud:", &port_name, &baud_rate);
+    log::info!("Receiving data on {} at {} baud:", &port_name, &baud_rate);
 
     let mut serial_buf: Vec<u8> = vec![0; 1000];
     loop {
@@ -365,10 +365,10 @@ pub async fn run(port_name: &str, baud_rate: u32) {
                         ]);
                         port.write(&ack).unwrap();
 
-                        println!("Length: {length}");
-                        println!("Opcode: {opcode:?}");
-                        println!("Source: {source:?}");
-                        println!("Status: {status:?}");
+                        log::trace!("Length: {length}");
+                        log::trace!("Opcode: {opcode:?}");
+                        log::trace!("Source: {source:?}");
+                        log::trace!("Status: {status:?}");
 
                         if let OpCode::DecodeData = opcode {
                             if let [content_type, content @ ..] = data {
@@ -376,29 +376,32 @@ pub async fn run(port_name: &str, baud_rate: u32) {
                                     *content_type,
                                 ) {
                                     Ok(content_type) => {
-                                        println!("Type: '{:?}'", content_type);
+                                        log::info!("Type: '{:?}'", content_type);
                                     }
                                     Err(_) => {
-                                        println!(
+                                        eprintln!(
                                             "Unknown type: '{:#04x}'",
                                             content_type
                                         );
                                     }
                                 }
-                                println!("Encoded content: '{:?}'", content);
+                                log::debug!("Encoded content: '{:?}'", content);
 
                                 let decoded = String::from_utf8_lossy(content);
-                                println!("Decoded msg: '{}'", decoded);
+                                log::debug!("Decoded msg: '{}'", decoded);
+                                println!("{}", decoded);
 
                                 let gs1_data = decode_gs1(content);
-                                println!("GS1 data: {:?}", gs1_data);
+                                log::debug!("GS1 data: {:?}", gs1_data);
                             } else {
-                                println!("Invalid DecodeData");
+                                eprintln!("Invalid DecodeData");
                             };
                         }
                     }
                     Err(decode_error) => {
-                        println!("Error decoding data: {decode_error:?}");
+                        eprintln!(
+                            "Error decoding data {message:?}: {decode_error:?}"
+                        );
                     }
                 };
             }

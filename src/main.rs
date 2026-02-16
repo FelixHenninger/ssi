@@ -14,6 +14,9 @@ pub struct Args {
 
 #[tokio::main]
 async fn main() {
+    use env_logger::{Builder, Target};
+    Builder::new().target(Target::Stdout).init();
+
     let Args { port, baud } = Args::parse();
 
     ssi::run(&port, baud).await;
